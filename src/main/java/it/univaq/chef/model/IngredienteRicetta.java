@@ -2,9 +2,9 @@ package it.univaq.chef.model;
 
 public class IngredienteRicetta {
     private Ingrediente ingrediente;
-    private int quantita;
+    private double quantita;
 // ingrediente di una ricetta con la realtiva quantità
-    public  IngredienteRicetta(Ingrediente ingrediente, int quantita){
+    public  IngredienteRicetta(Ingrediente ingrediente, double quantita){
         this.ingrediente = ingrediente;
         this.quantita = quantita;
     }
@@ -14,10 +14,10 @@ public class IngredienteRicetta {
     public void setIngrediente(Ingrediente ingrediente) {
         this.ingrediente = ingrediente;
     }
-    public int getQuantita() {
+    public double getQuantita() {
         return quantita;
     }
-    public void setQuantita(int quantita) {
+    public void setQuantita(double quantita) {
         this.quantita = quantita;
     }
     public double calcolaCalorie(){

@@ -60,7 +60,7 @@ public class Ingrediente implements Entita{
     public void aggiungiAllergene(Allergene allergene){
         this.allergeni.add(allergene);
     }
-    public int calcolaCalorie(int quantita){
+    public int calcolaCalorie(double quantita){
         return calorieUnita*quantita;
     }
 }
