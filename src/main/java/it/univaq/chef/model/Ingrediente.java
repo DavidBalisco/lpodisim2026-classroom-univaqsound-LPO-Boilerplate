@@ -11,11 +11,11 @@ public class Ingrediente implements Entita{
     private int id;
     private String nome;
     private UnitaMisura unitaMisura;
-    private int calorieUnita;
+    private double calorieUnita;
     private CategoriaMerceologica categoria;
     private Set<Allergene> allergeni;
 
-    public Ingrediente(String nome, UnitaMisura unitaMisura, int calorieUnita, CategoriaMerceologica categoria){
+    public Ingrediente(String nome, UnitaMisura unitaMisura, double calorieUnita, CategoriaMerceologica categoria){
         this.nome = nome;
         this.unitaMisura = unitaMisura;
         this.calorieUnita = calorieUnita;
@@ -42,7 +42,7 @@ public class Ingrediente implements Entita{
     public void setUnitaMisura(UnitaMisura unitaMisura){
         this.unitaMisura = unitaMisura;
     }
-    public int getCalorieUnita(){
+    public double getCalorieUnita(){
         return calorieUnita;
     }
     public void setCalorieUnita(int calorieUnita){
@@ -60,7 +60,7 @@ public class Ingrediente implements Entita{
     public void aggiungiAllergene(Allergene allergene){
         this.allergeni.add(allergene);
     }
-    public int calcolaCalorie(double quantita){
+    public double calcolaCalorie(double quantita){
         return calorieUnita*quantita;
     }
 }
