@@ -97,7 +97,7 @@ public abstract class RicettaBase {
         return totale;
     }
     public List<IngredienteRicetta> scalaQuantita(int quantitaVoluta){
-        double rapporto=quantitaVoluta/porzioni;
+        double rapporto=(double)quantitaVoluta/porzioni; //cast per risolvere problema di prova
         List<IngredienteRicetta> risultato=new ArrayList<>();
         for(IngredienteRicetta ingrediente: ingredienti){
             risultato.add(new IngredienteRicetta(ingrediente.getIngrediente(), ingrediente.getQuantita()*rapporto));
