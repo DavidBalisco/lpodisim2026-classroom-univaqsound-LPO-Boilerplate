@@ -22,15 +22,8 @@ public class Prova {
         PianoSettimanale piano=new PianoSettimanale("prima sett", LocalDate.of(2026, 12, 24));
         piano.aggiungiRicetta(GiornoSettimana.GIOVEDI, Pasto.SPUNTINO, torta);
         //stampa
-        System.out.println(torta.getTitolo());
-        System.out.println("Calorie totali:"+torta.calcolaCalorie());
-        List<IngredienteRicetta> duePersone=torta.scalaQuantita(2);
-        for(IngredienteRicetta ingrediente:duePersone){
-            System.out.println(ingrediente.getIngrediente().getNome()+":"+ingrediente.getQuantita());
-        System.out.println("Meno del tempo massimo? "+insalata.tempoMassimo());
-        System.out.println(insalata.suggerimentoSostituzione(pomodori));
-        System.out.println(piano.getRicetta(GiornoSettimana.GIOVEDI, Pasto.SPUNTINO));
-        }
-
+        System.out.println("Ricette lunedì: "+piano.getRicetta(GiornoSettimana.GIOVEDI, Pasto.SPUNTINO));
+        System.out.println("Calorie: "+piano.calcCalGiorno(GiornoSettimana.GIOVEDI));
+        System.out.println("Cal. totali"+piano.calcCalPasto(Pasto.SPUNTINO));
     }
 }
