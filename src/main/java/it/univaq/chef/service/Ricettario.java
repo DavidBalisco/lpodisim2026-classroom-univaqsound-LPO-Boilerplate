@@ -32,4 +32,32 @@ public class Ricettario {
     public ProfiloUtente getProfilo() {
         return profilo;
     }
+    public void aggiungiIngrediente(Ingrediente ingrediente){ //per aggiungere un ingrediente
+        this.ingredienti.add(ingrediente);
+    }
+    public void eliminaIngrediente(Ingrediente ingrediente){ //per eliminare un ingrediente
+        this.ingredienti.remove(ingrediente);
+    }
+    public Ingrediente getIngrediente(String nome){ //per trovare un ingrediente
+        for (Ingrediente ingrediente : ingredienti){
+            if (ingrediente.getNome().equals(nome)){
+                return ingrediente;
+            }
+        }
+        return null;
+    }
+    public void aggiungiRicetta(RicettaBase ricetta){ //per aggiungere una ricetta
+        this.ricette.add(ricetta);
+    }
+    public void eliminaRicetta(RicettaBase ricetta){ //per eliminare una ricetta
+        this.ricette.remove(ricetta);
+    }
+    public RicettaBase getRicetta(String nome){ //per trovare una ricetta
+        for (RicettaBase ricetta : ricette){
+            if (ricetta.getTitolo().equals(nome)){
+                return ricetta;
+            }
+        }
+        return null;
+    }
 }
