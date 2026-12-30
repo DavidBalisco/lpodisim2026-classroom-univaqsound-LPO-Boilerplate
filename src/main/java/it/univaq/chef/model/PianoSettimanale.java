@@ -57,7 +57,7 @@ public class PianoSettimanale {
     public double calcCalGiorno(GiornoSettimana giorno){ //per calcolare le calorie dei pasti in un giorno
         double calorie=0;
         for(Pasto p : Pasto.values()){
-            calorie+=calcCalGiorno(giorno, p);
+            calorie+=calcCalGiorno(giorno);
         }
         return calorie;
     }
