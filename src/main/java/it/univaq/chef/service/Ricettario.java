@@ -1,9 +1,12 @@
 package it.univaq.chef.service;
 
+import it.univaq.chef.exception.IngredienteNonTrovatoException;
+import it.univaq.chef.exception.RicettaNonValidaException;
 import it.univaq.chef.model.Ingrediente;
 import it.univaq.chef.model.PianoSettimanale;
 import it.univaq.chef.model.ProfiloUtente;
 import it.univaq.chef.model.RicettaBase;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,10 +35,14 @@ public class Ricettario {
     public ProfiloUtente getProfilo() {
         return profilo;
     }
-    public void aggiungiIngrediente(Ingrediente ingrediente){ //per aggiungere un ingrediente
+    public void aggiungiIngrediente(Ingrediente ingrediente) throws RicettaNonValidaException { //per aggiungere un ingrediente
+        eccezioniIngrediente(ingrediente);
         this.ingredienti.add(ingrediente);
     }
-    public void eliminaIngrediente(Ingrediente ingrediente){ //per eliminare un ingrediente
+    public void eliminaIngrediente(Ingrediente ingrediente) throws IngredienteNonTrovatoException { //per eliminare un ingrediente
+        if(!ingredienti.contains(ingrediente)){
+            throw new IngredienteNonTrovatoException("");
+        }
         this.ingredienti.remove(ingrediente);
     }
     public Ingrediente getIngrediente(String nome){ //per trovare un ingrediente
@@ -46,7 +53,8 @@ public class Ricettario {
         }
         return null;
     }
-    public void aggiungiRicetta(RicettaBase ricetta){ //per aggiungere una ricetta
+    public void aggiungiRicetta(RicettaBase ricetta) throws RicettaNonValidaException { //per aggiungere una ricetta
+        eccezioniRicetta(ricetta);
         this.ricette.add(ricetta);
     }
     public void eliminaRicetta(RicettaBase ricetta){ //per eliminare una ricetta
@@ -59,5 +67,44 @@ public class Ricettario {
             }
         }
         return null;
+    }
+    private RicettaBase trovaRicetta(String nome){
+        for (RicettaBase ricetta : ricette){
+            if (ricetta.getTitolo().equals(nome)){
+                return ricetta;
+            }
+        }
+        return null;
+    }
+    private void valutazioneRicetta(RicettaBase ricetta, int stelle) throws RicettaNonValidaException {
+        if(stelle<1||stelle>5){
+            throw new RicettaNonValidaException("La valutazione è tra 1 e 5 stelle");
+        }
+        ricetta.setValutazione(stelle);
+    }
+    private void eccezioniIngrediente(Ingrediente ingrediente) throws RicettaNonValidaException {
+        if(StringUtils.isBlank(ingrediente.getNome())){
+            throw new RicettaNonValidaException("Nome nullo");
+        }
+        if(ingrediente.getCalorieUnita()<=0){
+            throw new RicettaNonValidaException("");
+        }
+        if(ingrediente.getUnitaMisura()==null){
+            throw new RicettaNonValidaException("");
+        }
+        if(ingrediente.getCategoria()==null){
+            throw new RicettaNonValidaException("");
+        }
+    }
+    private void eccezioniRicetta(RicettaBase ricetta) throws RicettaNonValidaException {
+        if(StringUtils.isBlank(ricetta.getTitolo())){
+            throw new RicettaNonValidaException("");
+        }
+        if(ricetta.getTempoPreparazione()<=0){
+            throw new RicettaNonValidaException("");
+        }
+        if(ricetta.getPorzioni()<=0){
+            throw new RicettaNonValidaException("");
+        }
     }
 }
