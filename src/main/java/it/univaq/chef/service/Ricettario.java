@@ -2,10 +2,7 @@ package it.univaq.chef.service;
 
 import it.univaq.chef.exception.IngredienteNonTrovatoException;
 import it.univaq.chef.exception.RicettaNonValidaException;
-import it.univaq.chef.model.Ingrediente;
-import it.univaq.chef.model.PianoSettimanale;
-import it.univaq.chef.model.ProfiloUtente;
-import it.univaq.chef.model.RicettaBase;
+import it.univaq.chef.model.*;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.ArrayList;
@@ -41,7 +38,7 @@ public class Ricettario {
     }
     public void eliminaIngrediente(Ingrediente ingrediente) throws IngredienteNonTrovatoException { //per eliminare un ingrediente
         if(!ingredienti.contains(ingrediente)){
-            throw new IngredienteNonTrovatoException("");
+            throw new IngredienteNonTrovatoException("ingrediente non presente");
         }
         this.ingredienti.remove(ingrediente);
     }
@@ -76,7 +73,7 @@ public class Ricettario {
         }
         return null;
     }
-    private void valutazioneRicetta(RicettaBase ricetta, int stelle) throws RicettaNonValidaException {
+    public void valutazioneRicetta(RicettaBase ricetta, int stelle) throws RicettaNonValidaException {
         if(stelle<1||stelle>5){
             throw new RicettaNonValidaException("La valutazione è tra 1 e 5 stelle");
         }

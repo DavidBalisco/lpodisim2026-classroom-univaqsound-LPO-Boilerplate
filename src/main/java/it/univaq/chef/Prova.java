@@ -2,6 +2,7 @@ package it.univaq.chef;
 
 import it.univaq.chef.model.*;
 import it.univaq.chef.model.enums.*;
+import it.univaq.chef.service.Ricettario;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -13,6 +14,7 @@ public class Prova {
         Ingrediente farina=new Ingrediente("Farina", UnitaMisura.GRAMMI, 2.5, CategoriaMerceologica.CEREALI);
         Ingrediente uova=new Ingrediente("Uova", UnitaMisura.UNITA, 100, CategoriaMerceologica.ALTRO);
         Ingrediente pomodori=new Ingrediente("Pomodori", UnitaMisura.UNITA, 10, CategoriaMerceologica.VERDURA);
+        Ricettario ricettario=new Ricettario();
         //parte per le ricette e il piano settimanale
         RicettaTradizionale torta=new RicettaTradizionale("Torta", "Dolce", 30, 30, 1, Difficolta.FACILE, CategoriaPiatto.DOLCE, "Abruzzo");
         torta.aggiungiIngrediente(new IngredienteRicetta(farina, 100));
