@@ -103,5 +103,16 @@ public class Ricettario {
         if(ricetta.getPorzioni()<=0){
             throw new RicettaNonValidaException("");
         }
+        for(IngredienteRicetta ingredienteRicetta : ricetta.getIngredienti()){
+            if(ingredienteRicetta.getQuantita()<=0){
+                throw new RicettaNonValidaException("No quantità negativa");
+            }
+        }
+        if(ricetta instanceof RicettaVeloce){
+            RicettaVeloce rv= (RicettaVeloce) ricetta;
+            if(!rv.tempoMassimo()){
+                throw new RicettaNonValidaException("Massimo 40 min");
+            }
+        }
     }
 }
